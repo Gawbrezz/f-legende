@@ -21,7 +21,9 @@ public class PlayerController : MonoBehaviour
       float Fire3 = Input.GetAxis("Fire3");
       
       
-      direction = new Vector3(horizontal, 0f, vertical).normalized;
-      
+      direction = new Vector3(vertical, 0f, horizontal).normalized;
+
+      controller.Move(direction * movementSpeed * Time.deltaTime);
+
     }
 }
