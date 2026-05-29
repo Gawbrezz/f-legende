@@ -25,14 +25,18 @@ public class PlayerController : MonoBehaviour
       
       direction = new Vector3(horizontal, jump, vertical).normalized;
 
+      if (direction.magnitude >= 0.1f)
+      {
+          Quaternion targetRotation = Quaternion.LookRotation(direction);
+          
+          transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * movementSpeed);
+          
+          controller.Move(direction * movementSpeed * Time.deltaTime);
+
+      }
+
       
       
-      controller.Move(direction * movementSpeed * Time.deltaTime);
-      
-      
-      
-      //instacia bool defeated {get; private set;}
-      //hierarquia; instance; 
 
     }
 }
