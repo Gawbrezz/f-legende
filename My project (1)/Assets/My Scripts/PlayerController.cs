@@ -7,23 +7,32 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float movementSpeed = 5f; 
     private CharacterController controller;
     private Vector3 direction;
+    private GridBrushBase.RotationDirection rotationDirection;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+       
+        
     }
 
     void Update()
     {
       float horizontal = Input.GetAxis("Horizontal");
       float vertical = Input.GetAxis("Vertical");
-      float jump = Input.GetAxis("Jump");
-      float Fire3 = Input.GetAxis("Fire3");
+      float jump = Input.GetAxis("Jump"); // space
+      float Fire3 = Input.GetAxis("Fire3"); // shift
       
-      
-      direction = new Vector3(vertical, 0f, horizontal).normalized;
+      direction = new Vector3(horizontal, jump, vertical).normalized;
 
+      
+      
       controller.Move(direction * movementSpeed * Time.deltaTime);
+      
+      
+      
+      //instacia bool defeated {get; private set;}
+      //hierarquia; instance; 
 
     }
 }
