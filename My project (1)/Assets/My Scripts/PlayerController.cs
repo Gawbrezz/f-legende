@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.LowLevelPhysics2D;
 
 
 public class PlayerController : MonoBehaviour
@@ -6,7 +7,7 @@ public class PlayerController : MonoBehaviour
     [Header("Player Comfiguration")] // cabeçalho
     [SerializeField] private float movementSpeed = 5f; 
     private CharacterController controller;
-    private Vector3 direction;
+    [SerializeField] private Vector3 direction;
     private GridBrushBase.RotationDirection rotationDirection;
 
     void Start()
@@ -25,18 +26,15 @@ public class PlayerController : MonoBehaviour
       
       direction = new Vector3(horizontal, jump, vertical).normalized;
 
+        
+
       if (direction.magnitude >= 0.1f)
       {
-          Quaternion targetRotation = Quaternion.LookRotation(direction);
+         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * movementSpeed);
+         
           
-          transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * movementSpeed);
+      }
           
           controller.Move(direction * movementSpeed * Time.deltaTime);
-
-      }
-
-      
-      
-
     }
 }
