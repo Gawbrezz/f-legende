@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.LowLevelPhysics2D;
 
 
+
 public class PlayerController : MonoBehaviour
 {
     [Header("Player Comfiguration")] // cabeçalho
@@ -30,8 +31,9 @@ public class PlayerController : MonoBehaviour
 
       if (direction.magnitude >= 0.1f)
       {
-         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * movementSpeed);
-         
+         float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg; //graus 
+         //radianos: transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * movementSpeed);
+                  
           
       }
           
