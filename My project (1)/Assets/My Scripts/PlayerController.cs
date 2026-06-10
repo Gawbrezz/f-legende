@@ -5,11 +5,10 @@ using UnityEngine.LowLevelPhysics2D;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Player Comfiguration")] // cabeçalho
+    [Header("Player Configuration")] // cabeçalho
     [SerializeField] private float movementSpeed = 5f; 
     private CharacterController controller;
     [SerializeField] private Vector3 direction;
-    private GridBrushBase.RotationDirection rotationDirection;
 
     void Start()
     {
@@ -27,16 +26,16 @@ public class PlayerController : MonoBehaviour
       
       direction = new Vector3(horizontal, jump, vertical).normalized;
 
-        
-
       if (direction.magnitude >= 0.1f)
       {
          float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg; //graus 
          //radianos: transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * movementSpeed);
-                  
-          
+         transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0f, targetAngle, 0f), Time.deltaTime * movementSpeed);
+         
+
       }
           
           controller.Move(direction * movementSpeed * Time.deltaTime);
+          
     }
 }
