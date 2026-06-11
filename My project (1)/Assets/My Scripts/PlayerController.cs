@@ -9,11 +9,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float movementSpeed = 5f; 
     private CharacterController controller;
     [SerializeField] private Vector3 direction;
+    private Animator animator;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-       
+        animator = GetComponent<Animator>();
         
     }
 
@@ -31,11 +32,16 @@ public class PlayerController : MonoBehaviour
          float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg; //graus 
          //radianos: transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * movementSpeed);
          transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0f, targetAngle, 0f), Time.deltaTime * movementSpeed);
-         
-
+         animator.SetBool("isWalk", true);
+      }
+      else
+      {
+          animator.SetBool("isWalk", false);
       }
           
           controller.Move(direction * movementSpeed * Time.deltaTime);
           
     }
+
+    
 }
