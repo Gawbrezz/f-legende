@@ -6,10 +6,13 @@ using UnityEngine.LowLevelPhysics2D;
 public class PlayerController : MonoBehaviour
 {
     [Header("Player Configuration")] // cabeçalho
-    [SerializeField] private float movementSpeed = 5f; 
+    [SerializeField] private float movementSpeed = 5f;
+    [SerializeField] private float attackCooldown = 0.8f;
     private CharacterController controller;
-    [SerializeField] private Vector3 direction;
+    private Vector3 direction;
     private Animator animator;
+    private float nextAttack;
+    
 
     void Start()
     {
@@ -43,9 +46,10 @@ public class PlayerController : MonoBehaviour
           
           controller.Move(direction * movementSpeed * Time.deltaTime);
 
-          if (Input.GetButtonDown("Fire1"))
+          if (Input.GetButtonDown("Fire1") && Time.time >= nextAttack)
           {
               animator.SetTrigger("IsAttack");
+              nextAttack = Time.time + attackCooldown;
           }
           
     }

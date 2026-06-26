@@ -523,7 +523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   movementSpeed: 5
-  direction: {x: 0, y: 0, z: 0}
+  attackCooldown: 2
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
