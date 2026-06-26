@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
       float jump = Input.GetAxis("Jump"); // space
       float Fire3 = Input.GetAxis("Fire3"); // shift
       
+      
       direction = new Vector3(horizontal, jump, vertical).normalized;
 
       if (direction.magnitude >= 0.1f)
@@ -33,6 +34,7 @@ public class PlayerController : MonoBehaviour
          //radianos: transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * movementSpeed);
          transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0f, targetAngle, 0f), Time.deltaTime * movementSpeed);
          animator.SetBool("isWalk", true);
+         
       }
       else
       {
@@ -40,6 +42,11 @@ public class PlayerController : MonoBehaviour
       }
           
           controller.Move(direction * movementSpeed * Time.deltaTime);
+
+          if (Input.GetButtonDown("Fire1"))
+          {
+              animator.SetTrigger("IsAttack");
+          }
           
     }
 
