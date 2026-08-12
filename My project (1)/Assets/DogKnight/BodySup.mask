@@ -14,7 +14,7 @@ AvatarMask:
   - m_Path: polySurface1
     m_Weight: 1
   - m_Path: root
-    m_Weight: 0
+    m_Weight: 1
   - m_Path: root/pelvis
     m_Weight: 1
   - m_Path: root/pelvis/Shield
