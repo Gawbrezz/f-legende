@@ -73,8 +73,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         animator.SetBool("isWalk", false);
         animator.SetTrigger("Death");
 
-        if (controller != null)
-            controller.enabled = false;
+        // controller.enabled = false;  <- remove essa linha
 
         Invoke(nameof(RestartScene), restartDelay);
     }
