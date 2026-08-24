@@ -9,6 +9,12 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float attackCooldown = 0.8f;
 
+    [Header("Ataque - Dano")]
+    [SerializeField] private float attackDamage = 10f;
+    [SerializeField] private float attackRadius = 1.5f;
+    [SerializeField] private Transform attackPoint;
+    [SerializeField] private LayerMask enemyLayer;
+
     [Header("Morte")]
     [SerializeField] private float restartDelay = 2.5f;
 
@@ -55,6 +61,20 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
+    // Chamado via Animation Event no clipe de ataque, no frame exato do golpe
+    public void DealDamage()
+    {
+        Debug.Log("DealDamage chamado!");
+        Collider[] hits = Physics.OverlapSphere(attackPoint.position, attackRadius, enemyLayer);
+        Debug.Log($"Hits encontrados: {hits.Length}");
+        foreach (Collider hit in hits)
+        {
+            IDamageable damageable = hit.GetComponent<IDamageable>();
+            damageable?.TakeDamage(attackDamage);
+        }
+        
+    }
+
     public void TakeDamage(float amount)
     {
         if (isDead) return;
@@ -65,6 +85,12 @@ public class PlayerController : MonoBehaviour, IDamageable
         if (vidaAtual <= 0)
             Die();
     }
+    private void OnDrawGizmosSelected()
+    {
+        if (attackPoint == null) return;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(attackPoint.position, attackRadius);
+    }
 
     private void Die()
     {
@@ -73,7 +99,8 @@ public class PlayerController : MonoBehaviour, IDamageable
         animator.SetBool("isWalk", false);
         animator.SetTrigger("Death");
 
-        // controller.enabled = false;  <- remove essa linha
+        // controller não é mais desativado aqui — só o input para (via isDead),
+        // assim ele continua colidindo com o chão e não cai/atravessa o cenário
 
         Invoke(nameof(RestartScene), restartDelay);
     }

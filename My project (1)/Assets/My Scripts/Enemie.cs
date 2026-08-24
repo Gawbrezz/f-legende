@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using System;
+using System.Collections;
 
 public interface IDamageable
 {
@@ -11,7 +12,7 @@ public interface IDamageable
 public class Enemie : MonoBehaviour, IDamageable
 {
     [Header("Atributos")]
-    [SerializeField] private float vida;
+    [SerializeField] private float vidaMaxima = 50f;
     [SerializeField] private float speed;
 
     [Header("Ataque")]
@@ -19,12 +20,16 @@ public class Enemie : MonoBehaviour, IDamageable
     [SerializeField] private float attackDamage = 10f;
     [SerializeField] private float attackCooldown = 1.5f;
 
-    [Header("Morte")]
-    [SerializeField] private float destroyDelay = 3f;
+    [Header("Respawn")]
+    [SerializeField] private float respawnDelay = 5f;
 
+    private float vida;
     private bool isAttack;
     private bool isDead;
     private float attackTimer;
+
+    private Vector3 spawnPosition;
+    private Quaternion spawnRotation;
 
     private Transform playerTransform;
     private NavMeshAgent agent;
@@ -38,6 +43,10 @@ public class Enemie : MonoBehaviour, IDamageable
         animator = GetComponent<Animator>();
         col = GetComponent<Collider>();
         agent.speed = speed;
+
+        vida = vidaMaxima;
+        spawnPosition = transform.position;
+        spawnRotation = transform.rotation;
 
         GameObject player = GameObject.FindWithTag("Player");
         if (player != null)
@@ -82,6 +91,9 @@ public class Enemie : MonoBehaviour, IDamageable
         isAttack = false;
         agent.isStopped = false;
         agent.SetDestination(playerTransform.position);
+
+        if (animator != null)
+            animator.SetBool("isWalk", true);
     }
 
     private void EnterAttackState()
@@ -92,12 +104,18 @@ public class Enemie : MonoBehaviour, IDamageable
             attackTimer = attackCooldown; // ataca imediatamente ao entrar no range
         }
         agent.isStopped = true;
+
+        if (animator != null)
+            animator.SetBool("isWalk", false);
+
         FaceTarget();
     }
 
     private void Attack()
     {
-        // animator.SetTrigger("IsAttack"); // ative quando tiver o trigger de ataque configurado no Animator do inimigo
+        if (animator != null)
+            animator.SetTrigger("Attack1");
+
         playerDamageable?.TakeDamage(attackDamage);
     }
 
@@ -121,14 +139,45 @@ public class Enemie : MonoBehaviour, IDamageable
     private void Die()
     {
         isDead = true;
+        isAttack = false;
         agent.isStopped = true;
 
         if (animator != null)
+        {
+            animator.SetBool("isWalk", false);
             animator.SetTrigger("Death");
+        }
 
         if (col != null)
             col.enabled = false;
 
-        Destroy(gameObject, destroyDelay);
+        StartCoroutine(RespawnRoutine());
+    }
+
+    private IEnumerator RespawnRoutine()
+    {
+        yield return new WaitForSeconds(respawnDelay);
+
+        // Reseta posição e estado
+        agent.Warp(spawnPosition);
+        transform.rotation = spawnRotation;
+
+        vida = vidaMaxima;
+        isDead = false;
+        isAttack = false;
+        attackTimer = 0f;
+
+        if (col != null)
+            col.enabled = true;
+
+        agent.isStopped = false;
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("Death");
+            animator.ResetTrigger("Attack1");
+            animator.SetBool("isWalk", false);
+            animator.Play("Idle"); // troque "Idle" pelo nome exato do state de Idle no seu Animator
+        }
     }
 }
