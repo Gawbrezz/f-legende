@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour, IDamageable
 {
+    [Header("Cameras")] 
+    [SerializeField] private GameObject CamB;
+    
     [Header("Player Configuration")]
     [SerializeField] private float vidaAtual;
     [SerializeField] private float movementSpeed = 5f;
