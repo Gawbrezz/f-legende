@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.LowLevelPhysics2D;
 using UnityEngine.SceneManagement;
+using Unity.Cinemachine;
 
 public class PlayerController : MonoBehaviour, IDamageable
 {
-    [Header("Cameras")] 
-    [SerializeField] private GameObject CamB;
-    
+    [Header("Cameras")]
+    [SerializeField] private CinemachineCamera topDownCamera;
+    [SerializeField] private CinemachineCamera horizontalCamera; // CamB
+    [SerializeField] private int activePriority = 20;
+    [SerializeField] private int inactivePriority = 10;
+
     [Header("Player Configuration")]
     [SerializeField] private float vidaAtual;
     [SerializeField] private float movementSpeed = 5f;
@@ -64,6 +68,22 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("CamTrigger")) return;
+
+        topDownCamera.Priority = activePriority;      
+        horizontalCamera.Priority = inactivePriority; 
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (!other.CompareTag("CamTrigger")) return;
+
+        topDownCamera.Priority = inactivePriority;    
+        horizontalCamera.Priority = activePriority;   
+    }
+
     // Chamado via Animation Event no clipe de ataque, no frame exato do golpe
     public void DealDamage()
     {
@@ -75,7 +95,6 @@ public class PlayerController : MonoBehaviour, IDamageable
             IDamageable damageable = hit.GetComponent<IDamageable>();
             damageable?.TakeDamage(attackDamage);
         }
-        
     }
 
     public void TakeDamage(float amount)
@@ -88,6 +107,7 @@ public class PlayerController : MonoBehaviour, IDamageable
         if (vidaAtual <= 0)
             Die();
     }
+
     private void OnDrawGizmosSelected()
     {
         if (attackPoint == null) return;
@@ -101,9 +121,6 @@ public class PlayerController : MonoBehaviour, IDamageable
 
         animator.SetBool("isWalk", false);
         animator.SetTrigger("Death");
-
-        // controller não é mais desativado aqui — só o input para (via isDead),
-        // assim ele continua colidindo com o chão e não cai/atravessa o cenário
 
         Invoke(nameof(RestartScene), restartDelay);
     }
