@@ -1,16 +1,13 @@
+using System;
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.LowLevelPhysics2D;
 using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
+using Debug = UnityEngine.Debug;
 
 public class PlayerController : MonoBehaviour, IDamageable
 {
-    [Header("Cameras")]
-    [SerializeField] private CinemachineCamera topDownCamera;
-    [SerializeField] private CinemachineCamera horizontalCamera; // CamB
-    [SerializeField] private int activePriority = 20;
-    [SerializeField] private int inactivePriority = 10;
-
     [Header("Player Configuration")]
     [SerializeField] private float vidaAtual;
     [SerializeField] private float movementSpeed = 5f;
@@ -66,22 +63,6 @@ public class PlayerController : MonoBehaviour, IDamageable
             animator.SetTrigger("IsAttack");
             nextAttack = Time.time + attackCooldown;
         }
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (!other.CompareTag("CamTrigger")) return;
-
-        topDownCamera.Priority = activePriority;      
-        horizontalCamera.Priority = inactivePriority; 
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (!other.CompareTag("CamTrigger")) return;
-
-        topDownCamera.Priority = inactivePriority;    
-        horizontalCamera.Priority = activePriority;   
     }
 
     // Chamado via Animation Event no clipe de ataque, no frame exato do golpe
