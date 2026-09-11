@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private float vidaAtual;
     [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float attackCooldown = 0.8f;
+    [SerializeField] private float runSpeed = 10f;
 
     [Header("Ataque - Dano")]
     [SerializeField] private float attackDamage = 10f;
@@ -62,6 +63,17 @@ public class PlayerController : MonoBehaviour, IDamageable
         {
             animator.SetTrigger("IsAttack");
             nextAttack = Time.time + attackCooldown;
+        }
+        
+        if (Input.GetButton("Fire3"))
+        {
+            controller.Move(direction * runSpeed * Time.deltaTime);
+            animator.SetBool("IsRun", true);
+            
+        }
+        else
+        {
+            animator.SetBool("IsRun", false);
         }
     }
 
