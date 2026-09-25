@@ -73,8 +73,8 @@ public class PlayerController : MonoBehaviour, IDamageable
         
         if (Input.GetButton("Fire3"))
         {
-            controller.Move(direction * runSpeed * Time.deltaTime)
-            controller => efwf
+            controller.Move(direction * runSpeed * Time.deltaTime);
+            
 
             
 
