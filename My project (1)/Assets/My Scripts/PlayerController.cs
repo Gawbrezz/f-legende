@@ -13,12 +13,8 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float attackCooldown = 0.8f;
     [SerializeField] private float runSpeed = 10f;
+    [SerializeField] public ParticleSystem particles;
     private float manaAtual = 50;
-    public float ManaAtual 
-    {
-        get { return manaAtual; }
-        private set { manaAtual = Mathf.Clamp(value, 0f, 100f); }
-    }
 
     [Header("Ataque - Dano")]
     [SerializeField] private float attackDamage = 10f;
@@ -39,12 +35,31 @@ public class PlayerController : MonoBehaviour, IDamageable
     {
         controller = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
+        
     }
 
     void Update()
     {
         if (isDead) return;
 
+        Move();
+        Attack();
+        
+    }
+
+    private void Attack()
+    {
+        if (Input.GetButtonDown("Fire1") && Time.time >= nextAttack)
+        {
+            animator.SetTrigger("IsAttack");
+            particles.Play(true);
+            nextAttack = Time.time + attackCooldown;
+            
+        }
+    }
+
+    private void Move()
+    {
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
         float jump = Input.GetAxis("Jump");
@@ -64,12 +79,6 @@ public class PlayerController : MonoBehaviour, IDamageable
         }
 
         controller.Move(direction * movementSpeed * Time.deltaTime);
-
-        if (Input.GetButtonDown("Fire1") && Time.time >= nextAttack)
-        {
-            animator.SetTrigger("IsAttack");
-            nextAttack = Time.time + attackCooldown;
-        }
         
         if (Input.GetButton("Fire3"))
         {
@@ -79,16 +88,15 @@ public class PlayerController : MonoBehaviour, IDamageable
             
 
             if (direction.magnitude >= 0.1f)
-                {
+            {
                 animator.SetBool("IsRun", true);
-                }
+            }
             else
-                {
+            {
                 animator.SetBool("IsRun", false);
-                }
+            }
 
         }
-        
     }
 
     // Chamado via Animation Event no clipe de ataque, no frame exato do golpe
