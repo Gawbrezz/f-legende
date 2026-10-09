@@ -1,9 +1,5 @@
-using System;
-using System.Diagnostics;
 using UnityEngine;
-using UnityEngine.LowLevelPhysics2D;
 using UnityEngine.SceneManagement;
-using Unity.Cinemachine;
 using Debug = UnityEngine.Debug;
 
 public class PlayerController : MonoBehaviour, IDamageable
@@ -13,7 +9,6 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float attackCooldown = 0.8f;
     [SerializeField] private float runSpeed = 10f;
-    [SerializeField] public ParticleSystem particles;
     private float manaAtual = 50;
 
     [Header("Ataque - Dano")]
@@ -21,9 +16,12 @@ public class PlayerController : MonoBehaviour, IDamageable
     [SerializeField] private float attackRadius = 1.5f;
     [SerializeField] private Transform attackPoint;
     [SerializeField] private LayerMask enemyLayer;
-
+    [SerializeField] public ParticleSystem particles;
+    private bool isAttack = false;
+    
     [Header("Morte")]
     [SerializeField] private float restartDelay = 2.5f;
+    
 
     private CharacterController controller;
     private Vector3 direction;
@@ -43,19 +41,27 @@ public class PlayerController : MonoBehaviour, IDamageable
         if (isDead) return;
 
         Move();
-        Attack();
         
+       if (Input.GetButtonDown("Fire1") && !isAttack)
+       {
+           Attack();
+       }
+
     }
 
     private void Attack()
     {
-        if (Input.GetButtonDown("Fire1") && Time.time >= nextAttack)
-        {
-            animator.SetTrigger("IsAttack");
-            particles.Play(true);
-            nextAttack = Time.time + attackCooldown;
+        isAttack = true;
+        animator.SetTrigger("IsAttack");
+        particles.Play();
+        nextAttack = Time.time + attackCooldown;
             
-        }
+        
+    }
+    
+    public void AttackDone()
+    {
+        isAttack = false;
     }
 
     private void Move()
