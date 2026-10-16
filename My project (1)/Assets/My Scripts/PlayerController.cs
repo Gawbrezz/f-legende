@@ -12,7 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform hitbox;
     [Range(0.1f, 1f)] 
     [SerializeField] private float hitRange = 0.5f;
-
+    
     [SerializeField] private Collider[] hitinfo;
     [SerializeField] private LayerMask hitMask;
     private bool isAttack = false;
@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
     private Vector3 direction;
     private Animator animator;
     private float nextAttack;
-    private bool isDead;
+    
 
     void Start()
     {
@@ -33,7 +33,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (isDead) return;
 
         Move();
         
@@ -48,10 +47,18 @@ public class PlayerController : MonoBehaviour
     {
         isAttack = true;
         animator.SetTrigger("IsAttack");
-        particles.Play();
-       
-            
+        particles.Emit(1);
         
+        hitinfo = Physics.OverlapSphere(hitbox.position, hitRange, hitMask);
+
+        foreach (Collider col in hitinfo)
+        {
+            if (col.TryGetComponent<Grass>(out Grass grass))
+            {
+                grass.GetHit(1);
+                Debug.Log("Hit Grass");
+            }
+        }
     }
     
     public void AttackDone()
@@ -80,6 +87,15 @@ public class PlayerController : MonoBehaviour
             animator.SetBool("isWalk", false);
         }
         
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (hitbox != null)
+        {
+            Gizmos.color = Color.purple;
+            Gizmos.DrawWireSphere(hitbox.position, hitRange);
+        }
     }
 
     
