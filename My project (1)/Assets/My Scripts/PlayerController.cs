@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Collider[] hitinfo;
     [SerializeField] private LayerMask hitMask;
     private bool isAttack = false;
+    [SerializeField] private int amountDamage;
     
 
     private CharacterController controller;
@@ -53,16 +54,17 @@ public class PlayerController : MonoBehaviour
 
         foreach (Collider col in hitinfo)
         {
-            if (col.TryGetComponent<Grass>(out Grass grass))
-            {
-                grass.GetHit(1);
-                Debug.Log("Hit Grass");
-            }
+            col.gameObject.SendMessage("GetHit", amountDamage, SendMessageOptions.DontRequireReceiver);
         }
     }
-    
+
+    public void Hitbox()
+    {
+        hitbox.gameObject.SetActive(true);
+    }
     public void AttackDone()
     {
+       hitbox.gameObject.SetActive(false);
         isAttack = false;
     }
 
