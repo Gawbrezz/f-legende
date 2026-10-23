@@ -51,20 +51,20 @@ public class PlayerController : MonoBehaviour
         particles.Emit(1);
         
         hitinfo = Physics.OverlapSphere(hitbox.position, hitRange, hitMask);
-
-        foreach (Collider col in hitinfo)
-        {
-            col.gameObject.SendMessage("GetHit", amountDamage, SendMessageOptions.DontRequireReceiver);
-        }
+        
+            foreach (Collider col in hitinfo)
+            {
+                col.gameObject.SendMessage("GetHit", amountDamage, SendMessageOptions.DontRequireReceiver);
+                col.gameObject.SendMessage("ParticleGrass", SendMessageOptions.DontRequireReceiver);
+            }
+        
+        
     }
 
-    public void Hitbox()
-    {
-        hitbox.gameObject.SetActive(true);
-    }
+   
     public void AttackDone()
     {
-       hitbox.gameObject.SetActive(false);
+       
         isAttack = false;
     }
 
