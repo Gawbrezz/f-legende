@@ -13,7 +13,7 @@ public class Grass : MonoBehaviour
 
    public void ParticleGrass()
    {
-       grassParticles.Play(true);   
+       grassParticles.Emit(15);   
    }
     
     public void GetHit(int amount)
