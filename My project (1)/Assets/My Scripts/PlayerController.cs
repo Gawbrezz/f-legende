@@ -39,15 +39,20 @@ public class PlayerController : MonoBehaviour
         
        if (Input.GetButtonDown("Fire1") && !isAttack)
        {
-           Attack();
+           StartAttack();
        }
 
     }
 
-    private void Attack()
+    private void StartAttack()
     {
         isAttack = true;
         animator.SetTrigger("IsAttack");
+    }
+
+    public void Attack()
+    {
+       
         particles.Emit(1);
         
         hitinfo = Physics.OverlapSphere(hitbox.position, hitRange, hitMask);
