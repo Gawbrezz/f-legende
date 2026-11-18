@@ -1,8 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemySlime : MonoBehaviour
 {
+    private GameManager gameManager;
     private Animator anim;
 
     [SerializeField] private int hp;
@@ -15,10 +17,20 @@ public class EnemySlime : MonoBehaviour
     [SerializeField] private const float idleWaitTme = 3f;
     [SerializeField] private const float patrolWaitTme = 5f;
     
+    [Header("IA Details")]
+    private NavMeshAgent agent;
+    private Vector3 destination;
+    private int idWaypoint;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         anim = GetComponent<Animator>();
+        agent = GetComponent<NavMeshAgent>();
+        gameManager = FindAnyObjectByType(typeof(GameManager)) as GameManager;
+        
+        
+        
         changesState(state);
     }
 
@@ -88,10 +100,18 @@ public class EnemySlime : MonoBehaviour
         switch (state)
         {
             case EnemyState.IDLE:
-                break;
-            case EnemyState.ALERT:
+                destination = transform.position;
+                agent.destination = destination;
+                StartCoroutine(IdleRoutine());
                 break;
             case EnemyState.PATROL:
+                idWaypoint = Random.Range(0, gameManager.wayPoints.Length);
+                destination = gameManager.wayPoints[idWaypoint].position;
+                agent.destination = destination;
+                
+                StartCoroutine(PatrolRoutine());
+                break;
+            case EnemyState.ALERT:
                 break;
         }
     }

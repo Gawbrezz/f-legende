@@ -18,14 +18,8 @@ enum EnemyState
 public class GameManager : MonoBehaviour
 {
 
-    public enum EnemyState
-    {
-        IDDLE,
-        ALERT,
-        EXPLORE,
-        ATROL,
-        FURY
-    }
+    [Header("Slime AI")]
+    [SerializeField] public Transform[] wayPoints;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
