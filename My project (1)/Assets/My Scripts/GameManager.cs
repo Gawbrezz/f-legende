@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-enum EnemyState
+public enum EnemyState
 {
     IDLE,
     ALERT,
@@ -11,16 +11,14 @@ enum EnemyState
     FURY
 }
 
-
-
-
-
 public class GameManager : MonoBehaviour
 {
-
-    [Header("Slime AI")]
-    [SerializeField] public Transform[] wayPoints;
+    public Transform player; 
     
+    
+    [Header ("Slime AI")]
+    public Transform[] slimeWayPoints;
+    public float idleWaitTime;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

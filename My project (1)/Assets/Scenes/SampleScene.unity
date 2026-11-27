@@ -30881,13 +30881,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb293a0c8f5a2d4ea21b310b6c906ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  wayPoints:
+  player: {fileID: 8422892626514951534}
+  slimeWayPoints:
   - {fileID: 759611979}
   - {fileID: 895305908}
   - {fileID: 344560522}
   - {fileID: 1216559981}
   - {fileID: 1396275022}
   - {fileID: 232100872}
+  idleWaitTime: 0
 --- !u!4 &113819907
 Transform:
   m_ObjectHideFlags: 0
@@ -31349,7 +31351,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySlime
   hp: 10
-  Corroutinetime: 0
   state: 0
 --- !u!136 &146011109
 CapsuleCollider:
@@ -73806,7 +73807,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.41376474, y: 0.02208454, z: -0.0100408755, w: 0.9100606}
+  m_LocalRotation: {x: 0.4134688, y: 0.040894162, z: -0.01859279, w: 0.90940946}
   m_LocalPosition: {x: 0.299, y: 3.574, z: -15.327}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -137253,7 +137254,7 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 320
-  amountDamage: 8
+  amountDamage: 2
 --- !u!1 &628667740
 GameObject:
   m_ObjectHideFlags: 0
@@ -229292,7 +229293,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1159973519}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.41376472, y: 0.02208454, z: -0.010040875, w: 0.9100606}
+  m_LocalRotation: {x: 0.41346875, y: 0.04089416, z: -0.018592784, w: 0.9094095}
   m_LocalPosition: {x: 0.299, y: 3.574, z: -15.327}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -505323,7 +505324,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4569288964342044}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornMid03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505339,7 +505340,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4922614496172004}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Eyeball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505355,7 +505356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4929338619026904}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Shell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505387,7 +505388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4116736272610586}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornLTip02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505403,7 +505404,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4575410736949758}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornL01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505419,7 +505420,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4119129068315296}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornMid01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505467,7 +505468,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4435100362717466}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornRTip03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505499,7 +505500,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4481846852823918}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornMidTip02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505515,7 +505516,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4904020257094536}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505547,7 +505548,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4861876379563548}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornR01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505563,7 +505564,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4847310857423696}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spine01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505579,7 +505580,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4002391893058468}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornLTip01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505596,7 +505597,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4180181026388058}
   - component: {fileID: 137034519117737546}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TurtleShell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505616,7 +505617,7 @@ GameObject:
   - component: {fileID: 146011109}
   - component: {fileID: 146011108}
   - component: {fileID: 95706204044930293}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TurtleShellPBR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505632,7 +505633,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4439627722892388}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornMidTip01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505648,7 +505649,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4129344366662494}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: UpperCover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505680,7 +505681,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4609700619281978}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornL04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505696,7 +505697,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4793060021770252}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornR04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505745,7 +505746,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4965861300843146}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornLTip03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505761,7 +505762,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4132223733116182}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornRTip01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505777,7 +505778,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4547676176764908}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornLTip04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505809,7 +505810,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4792719682833500}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornR03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505825,7 +505826,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4282706148368508}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornRTip02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505841,7 +505842,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4201731382491766}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornMidTip03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505873,7 +505874,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4555847927540582}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornR02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505889,7 +505890,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4630559222154758}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BottomCover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505905,7 +505906,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4731494577155644}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornRTip04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505921,7 +505922,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4326446011932974}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spine02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505954,7 +505955,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4457917369851198}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornL02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505970,7 +505971,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4885684412221878}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornMid02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -505986,7 +505987,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4355833744661396}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -506002,7 +506003,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4299074559796770}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HornL03
   m_TagString: Untagged
   m_Icon: {fileID: 0}

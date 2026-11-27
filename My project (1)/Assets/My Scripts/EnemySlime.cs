@@ -1,26 +1,23 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class EnemySlime : MonoBehaviour
 {
+
     private GameManager gameManager;
     private Animator anim;
 
     [SerializeField] private int hp;
     private bool isDie;
 
-    [SerializeField] private float Corroutinetime;
-
     [SerializeField] private EnemyState state;
-
-    [SerializeField] private const float idleWaitTme = 3f;
-    [SerializeField] private const float patrolWaitTme = 5f;
     
-    [Header("IA Details")]
+    [Header("AI Details")]
     private NavMeshAgent agent;
     private Vector3 destination;
-    private int idWaypoint;
+    private int idWayPoint;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,50 +26,45 @@ public class EnemySlime : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         gameManager = FindAnyObjectByType(typeof(GameManager)) as GameManager;
         
-        
-        
-        changesState(state);
+        ChangeState(state);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        StateManager();
     }
-    
+
     private void GetHit(int amount)
     {
+
         if (isDie)
         {
             return;
         }
         
-        
         hp -= amount;
-
+        
         if (hp > 0)
         {
             anim.SetTrigger("getHit");
+            ChangeState(EnemyState.FURY);
         }
-
         else
         {
-             anim.SetTrigger("die");
-             StartCoroutine(Died());
+            anim.SetTrigger("die");
+            StartCoroutine(Died());
+            isDie = true;
         }
-        
-        
-        
     }
 
     private IEnumerator Died()
     {
-        isDie = true;
-        yield return new WaitForSeconds(1.15f);
-        Destroy(gameObject);
+        yield return new WaitForSeconds(2.5f);
+        Destroy(this.gameObject);
     }
 
-    private void StateManeger()// responsavel por informar o que vai acontecer.
+    private void StateManager() //Responsável por informar o que vai acontecer em cada estado, armazenando o que acontecerá em cada um deles
     {
         switch (state)
         {
@@ -80,22 +72,26 @@ public class EnemySlime : MonoBehaviour
                 break;
             case EnemyState.ALERT:
                 break;
-            case EnemyState.EXPLORE:
+            case  EnemyState.EXPLORE:
+                break;
+            case EnemyState.PATROL:
                 break;
             case EnemyState.FOLLOW:
                 break;
             case EnemyState.FURY:
+                destination = gameManager.player.position;
+                agent.destination = destination;
                 break;
-            case EnemyState.PATROL:
-                break;
+            
         }
     }
 
-    private void changesState(EnemyState newState) // responsavel por mudar de estado.
+    private void ChangeState(EnemyState mewState) //responsável por mudar de estado
     {
+        
         StopAllCoroutines();
         
-        state = newState;
+        state = mewState;
         
         switch (state)
         {
@@ -105,36 +101,52 @@ public class EnemySlime : MonoBehaviour
                 StartCoroutine(IdleRoutine());
                 break;
             case EnemyState.PATROL:
-                idWaypoint = Random.Range(0, gameManager.wayPoints.Length);
-                destination = gameManager.wayPoints[idWaypoint].position;
+                idWayPoint = Random.Range(0, gameManager.slimeWayPoints.Length);
+                destination = gameManager.slimeWayPoints[idWayPoint].position;
                 agent.destination = destination;
-                
                 StartCoroutine(PatrolRoutine());
                 break;
+            case EnemyState.FURY:
+                destination = gameManager.player.position;
+                agent.destination = destination;
+                break;
+            
             case EnemyState.ALERT:
                 break;
+            
         }
     }
 
     private IEnumerator IdleRoutine()
     {
-        yield return new WaitForSeconds(idleWaitTme);
-        
-        if (Random.Range(0, 100) < 50)
-        {
-            changesState(EnemyState.IDLE);
-        }
-        else
-        {
-            changesState(EnemyState.PATROL);
-        }
-        
+        yield return new WaitForSeconds(gameManager.idleWaitTime);
+
+        StayStill(50);
     }
 
     private IEnumerator PatrolRoutine()
     {
-         yield return new WaitForSeconds(patrolWaitTme);
+        yield return new WaitUntil(() => agent.remainingDistance <= 0);
 
-         changesState(EnemyState.IDLE);
+        StayStill(30);
     }
+
+    private int Rand()
+    {
+        int rand = Random.Range(0, 100);
+        return rand;
+    }
+    
+    private void StayStill(int stayThreshold)
+    {
+        if (Rand() <= stayThreshold)
+        {
+            ChangeState(EnemyState.IDLE);
+        }
+        else
+        {
+            ChangeState(EnemyState.PATROL);
+        }
+    }
+
 }
