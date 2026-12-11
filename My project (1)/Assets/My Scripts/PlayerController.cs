@@ -5,6 +5,11 @@ public class PlayerController : MonoBehaviour
     [Header("Player Configuration")]
     [SerializeField] private float vidaAtual;
     [SerializeField] private float movementSpeed = 5f;
+    [SerializeField] private float RunSpeed = 8;
+    [SerializeField] private float StaminaMax = 100;
+    [SerializeField] private float StaminaAtual = 100;
+    [SerializeField] private float PerdaporSegundo = 20;
+    [SerializeField] private float GanhoporSegundo = 10;
     
 
     [Header("Ataque")]
@@ -34,6 +39,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        
 
         Move();
         
@@ -77,24 +83,47 @@ public class PlayerController : MonoBehaviour
     {
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
-        float jump = Input.GetAxis("Jump");
-        float Fire3 = Input.GetAxis("Fire3");
 
-        direction = new Vector3(horizontal, jump, vertical).normalized;
-        controller.Move(direction * movementSpeed * Time.deltaTime);
+        direction = new Vector3(horizontal, 0, vertical).normalized;
 
+        bool isRunning = Input.GetKey(KeyCode.LeftShift) && StaminaAtual > 20 && direction.magnitude > 0;
+
+        float velocidadeAtual = movementSpeed;
+
+        if (isRunning)
+        {
+            velocidadeAtual = RunSpeed;
+            StaminaAtual -= PerdaporSegundo * Time.deltaTime;
+        }
+        else
+        {
+            velocidadeAtual = movementSpeed;
+            StaminaAtual += GanhoporSegundo * Time.deltaTime;
+            
+        }
+
+        StaminaAtual = Mathf.Clamp(StaminaAtual, 20, StaminaMax);
+
+       
+        controller.Move(direction * velocidadeAtual * Time.deltaTime);
+
+        
         if (direction.magnitude >= 0.1f)
         {
             float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0f, targetAngle, 0f), Time.deltaTime * movementSpeed);
+            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(0f, targetAngle, 0f), Time.deltaTime * 10f);
+
             animator.SetBool("isWalk", true);
+            
         }
         else
         {
             animator.SetBool("isWalk", false);
+            
         }
-        
     }
+
+    
 
     private void OnDrawGizmosSelected()
     {

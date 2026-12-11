@@ -73807,7 +73807,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.4134688, y: 0.040894162, z: -0.01859279, w: 0.90940946}
+  m_LocalRotation: {x: 0.4134723, y: 0.04071734, z: -0.018512392, w: 0.90941745}
   m_LocalPosition: {x: 0.299, y: 3.574, z: -15.327}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -137247,6 +137247,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   vidaAtual: 100
   movementSpeed: 5
+  RunSpeed: 11.06
+  StaminaMax: 100
+  StaminaAtual: 100
+  PerdaporSegundo: 20
+  GanhoporSegundo: 10
   particles: {fileID: 7364936370353386138}
   hitbox: {fileID: 1994073742}
   hitRange: 0.344
@@ -229293,7 +229298,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1159973519}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.41346875, y: 0.04089416, z: -0.018592784, w: 0.9094095}
+  m_LocalRotation: {x: 0.41347232, y: 0.040717337, z: -0.01851239, w: 0.90941745}
   m_LocalPosition: {x: 0.299, y: 3.574, z: -15.327}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
